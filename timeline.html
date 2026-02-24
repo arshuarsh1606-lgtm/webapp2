@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Story</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.6);
+        }
+
+        p {
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.6;
+            text-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        .scroll-note {
+            position: fixed;
+            top: 15px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Small Note -->
+    <div class="scroll-note">Scroll slowly 🤍</div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="timeline-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="section">
+        <div>
+            <h1>The Day We Started Talking 💭</h1>
+            <p>
+                I didn’t know that day would become so special.
+                Just a simple conversation…
+                but somehow, it became my favorite beginning.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h1>When I Realized You’re My Comfort Zone 🌤</h1>
+            <p>
+                Slowly, without even noticing,
+                you became the person I run to when I feel low.
+                You make everything feel lighter.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h1>Our Funny Little Moments 😂</h1>
+            <p>
+                The random jokes.
+                The late night talks.
+                The small silly fights.
+                They all became memories I secretly smile about.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h1>Why You’re My Healer 🤍</h1>
+            <p>
+                You don’t even try…
+                but your presence fixes things inside me.
+                And I’ll always be grateful for that.
+            </p>
+        </div>
+    </div>
+
+    <div class="section">
+        <div>
+            <h1>And This Is Just The Beginning ✨</h1>
+            <p>
+                I don’t know what the future holds,
+                but I know I’m thankful that our paths crossed.
+                And I hope your birthday is just as beautiful as your heart.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const sections = document.querySelectorAll('.section');
+
+        function showOnScroll() {
+            const triggerBottom = window.innerHeight * 0.8;
+
+            sections.forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+
+                if (sectionTop < triggerBottom) {
+                    section.classList.add('show');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', showOnScroll);
+        showOnScroll();
+
+        // MUSIC AUTO START ON FIRST INTERACTION
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.4;
+
+        function startMusic() {
+            music.play();
+            window.removeEventListener("scroll", startMusic);
+            window.removeEventListener("click", startMusic);
+            window.removeEventListener("touchstart", startMusic);
+        }
+
+        window.addEventListener("scroll", startMusic);
+        window.addEventListener("click", startMusic);
+        window.addEventListener("touchstart", startMusic);
+    </script>
+
+</body>
+</html>
